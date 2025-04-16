@@ -1,0 +1,38 @@
+@font-face {
+    font-family: 'NNSwinton';
+    src: url('/assets/fonts/NNSwinton-Regular.otf') format('opentype'),
+         url('/assets/fonts/NNSwinton-Regular.woff2') format('woff2');
+}
+
+:root {
+    --color-light-grey: #FAFAFA;
+    --color-light-grey-hover: #F7F7F7;
+    --color-mid-grey: #EEEEEE;
+    --color-mid-grey-hover: #e8e8e8;
+    --color-dark-grey: #A8A8A8;
+    --color-dark-grey-hover: #4a4a4a;
+    --color-dark-grey2: #2C2C2C;
+    --color-dark-grey2-hover: #3C3C3C;
+    --color-black: #000000;
+    --color-violet: #7243FF;
+
+    --partei-color-SVP: #739A7A;
+    --partei-color-FTP: #5898FF;
+    --partei-color-Mitte: #FAB028;
+    --partei-color-GLP: #AAEE2B;
+    --partei-color-Grüne: #52C301;
+    --partei-color-SP: #DE1D1D;
+    
+
+
+    --border-radius-defualt: 10px;
+
+    --default-font: 'NNSwinton', sans-serif;
+    --default-font-size-small: 11px;
+    --default-font-size: 15px;
+    --default-font-size-untertitel: 22px;
+    --default-font-size-titel: 40px;
+
+    --slider-stroke-width: 2px;
+    --slider-thumb-size: 16px;
+}

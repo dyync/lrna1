@@ -1,0 +1,302 @@
+:root {
+  /* Canton gradient colors */
+  --color-blue-top: #3CA8FF;
+  --color-blue-bottom: #0055a9;
+  --color-red-top: #ff2b40;
+  --color-red-bottom: #690900;
+  --color-yellow-top: #ffd82d;
+  --color-yellow-bottom: #ff9900;
+  --color-green-top: #a6e782;
+  --color-green-bottom: #58883e;
+  --color-grey-top: #7C797A;
+  --color-grey-bottom: #231F20;
+  --color-white: #FFFFFF;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: sans-serif;
+  /* Für einen vollflächigen Hintergrund verzichten wir hier auf Flex-Centering – 
+     der Container übernimmt nun die volle Bildschirmgröße */
+  background: #fff;
+}
+
+/* Hier wurde der Container so angepasst, dass er den kompletten Viewport ausfüllt.
+ So ist das gesamte Spiel (Hintergrund, Animationen etc.) sichtbar, auch wenn das 
+ Start-Overlay darüber liegt. */
+ .container {
+  width: 90%;
+  max-width: 800px;
+  margin: 3rem auto; /* Oben und unten etwas Abstand, horizontal zentriert */
+  padding: 2rem;
+  padding-bottom: 3rem;
+  border-radius: 8px;
+  position: relative;
+  overflow: visible;
+  z-index: 1;
+  transition: background 2s ease-in-out;
+
+  text-align: center;
+}
+
+h1 {
+  margin-bottom: 1rem;
+  display: inline-block;
+  background: rgb(41, 39, 39);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 0.5rem 1rem;
+  font-size: 11px;
+  font-weight: normal;
+  position: absolute;
+  top: -0.9rem;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  z-index: 2;
+}
+
+.flaggen-wrapper {
+  margin: 1rem auto;
+  width: 200px;
+  height: 200px;
+  overflow: visible;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.flaggen-wrapper img {
+  width: auto;
+  height: 200px;
+  object-fit: contain;
+  position: relative;
+  z-index: 2;
+}
+
+/* Punktzahl */
+#score {
+  color: white;
+}
+
+.score {
+  color: white;
+}
+
+/* Container für alle Tags */
+.tags-container {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  position: relative;
+  z-index: 2;
+}
+
+/* Einzelne Tags/Buttons */
+.tag-button {
+  display: inline-block;
+  background: rgba(198, 198, 198, 0.10);
+  backdrop-filter: blur(5px);
+  border: none;
+  border-radius: 6px;
+  padding: 0.4rem 0.8rem;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  font-size: 11px;
+  color: white;
+}
+
+.tag-button:hover {
+  background: rgba(198, 198, 198, 0.20);
+}
+
+/* Zoom-Animation definieren */
+@keyframes zoomIn {
+  0% {
+    transform: scale(0.1);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Diese Klasse verwenden wir dynamisch per JavaScript */
+.zoom {
+  animation: zoomIn 0.3s ease-out forwards;
+}
+
+/* Klassen für richtige/falsche Auswahl */
+.correct {
+  background-color: #46E460 !important; /* Hellgrün */
+  color: #fff;
+}
+
+.wrong {
+  background-color: #F84343 !important; /* Hellrot */
+  color: #fff;
+}
+
+/* Add the keyframes for the pulsing animation */
+@keyframes pulse {
+  0% {
+    transform: scale(.9);
+  }
+  50% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(.9);
+  }
+}
+
+/* Add the keyframes for the pulsing animation */
+@keyframes pulse2 {
+  0% {
+    transform: scale(1.4);
+  }
+  50% {
+    transform: scale(1.35);
+  }
+  100% {
+    transform: scale(1.4);
+  }
+}
+
+.circle1 {
+  position: absolute;
+  width: 310px;
+  height: 310px;
+  border-radius: 50%;
+  background-color: white;
+  opacity: 0.05;
+  z-index: -1;
+  top: -70px;
+  animation: pulse 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.circle2 {
+  position: absolute;
+  width: 310px;
+  height: 310px;
+  border-radius: 50%;
+  background-color: white;
+  opacity: 0.05;
+  z-index: -1;
+  top: -70px;
+  transform: scale(1.3);
+  pointer-events: none;
+  animation: pulse2 5s ease-in-out infinite;
+}
+
+#flaggenImage {
+  position: relative;
+  z-index: 2;
+}
+
+#timer {
+  color: white;
+  opacity: 0.3;
+}
+
+#end-game-btn {
+  position: absolute;
+  right: 10px;
+}
+
+
+#targetScoreDisplay {
+  position: absolute;
+  color: white;
+  opacity: 0.3;
+  font-size: 16px;
+  z-index: 2;
+  margin: 0;
+}
+
+
+
+/* Abstand von Overlay überschreiben damit es schön mittig ist */
+.overlay {
+  bottom: 110px !important;
+}
+
+
+
+
+
+/* Mobile Responsive Design */
+@media screen and (max-width: 600px) {
+  /* Container: flexible Höhe und angepasste Abstände */
+  .container {
+    width: 95%;
+    height: auto; /* feste Höhe entfernen, damit der Container sich dem Inhalt anpasst */
+    margin: 1rem auto;
+    padding: 1rem;
+  }
+
+  /* Überschrift (h1): kleinere Schrift und leicht angepasste Position */
+  h1 {
+    font-size: 10px;
+    top: -1.2rem;
+  }
+
+  /* flaggen-Wrapper und Bild: kleiner skalieren */
+  .flaggen-wrapper {
+    width: 150px;
+    height: 150px;
+  }
+  
+  .flaggen-wrapper img {
+    height: 150px;
+  }
+
+  /* Punktzahl: Schriftgröße anpassen */
+  #score,
+  .score {
+    font-size: 14px;
+  }
+
+  /* Tags-Container: geringerer Abstand zwischen den Elementen */
+  .tags-container {
+    margin-top: 1rem;
+    gap: 0.3rem;
+  }
+
+  /* Einzelne Tag-Buttons: kleinere Abstände und Schriftgröße */
+  .tag-button {
+    padding: 0.3rem 0.6rem;
+    font-size: 10px;
+  }
+
+  /* Ziel-Punktzahl-Display: kleinere Schriftgröße */
+  #targetScoreDisplay {
+    font-size: 14px;
+  }
+
+  /* End-Game-Button: Position und Padding anpassen */
+  #end-game-btn {
+    right: 5px;
+    padding: 0.3rem 0.6rem;
+  }
+
+  /* Hintergrund-Kreise: etwas kleiner und angepasste Position */
+  .circle1,
+  .circle2 {
+    width: 200px;
+    height: 200px;
+    top: -40px;
+  }
+}
+

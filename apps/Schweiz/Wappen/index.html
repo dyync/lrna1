@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <title>Wappen</title>
+  <!-- Spiel-CSS -->
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="/src/css/variables.css" />
+  <link rel="stylesheet" href="/apps/_shared/overlays/style.css" />
+</head>
+<body>
+  <!-- Spielinhalt – wird sofort gerendert und ist im Hintergrund sichtbar -->
+  <div class="container">
+    <h1>Wappen Quiz</h1>
+    <button id="end-game-btn" class="tag-button">Spiel beenden</button>
+    <p id="targetScoreDisplay" class="target-score"></p>
+    <p class="score">Score: <span id="score">0</span></p>
+    <p id="timer">00:00</p>
+    
+    <div class="wappen-wrapper">
+      <div class="circle1"></div>
+      <div class="circle2"></div>
+      <img id="wappenImage" src="" alt="Wappen" />
+    </div>
+    <!-- Dynamisch erzeugte Buttons für die Kantone -->
+    <div id="tagsContainer" class="tags-container"></div>
+  </div>
+  
+  <!-- Overlay-Loader: Lädt die Overlays in den DOM -->
+  <script type="module">
+    import { loadAllOverlays } from "/apps/_shared/overlays/overlayLoader.js";
+    loadAllOverlays().then(() => {
+      console.log("Overlays geladen – jetzt wird main.js eingebunden.");
+      // Sobald die Overlays geladen sind, laden wir den Spielcode
+      const script = document.createElement('script');
+      script.src = "main.js";
+      document.body.appendChild(script);
+    });
+  </script>
+  
+  <script src="/apps/_shared/overlays/main.js"></script>
+  <script src="/apps/_shared/overlays/endgame.js"></script>
+</body>
+</html>

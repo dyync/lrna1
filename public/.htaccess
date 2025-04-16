@@ -1,0 +1,5 @@
+# Verhindere das Auflisten von Verzeichnisinhalten
+Options -Indexes
+
+# Behandle Fehlerseiten (optional, aber empfehlenswert)
+ErrorDocument 404 /404.html

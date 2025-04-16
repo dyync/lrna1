@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bundesräte</title>
+  
+  <!-- Game-specific CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rael="stylesheet" href="/src/css/variables.css" />
+  
+  <!-- Required libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/2.1.3/TweenLite.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/2.1.3/plugins/CSSPlugin.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/2.1.3/utils/Draggable.min.js"></script>
+</head>
+<body>
+  <div class="main-container">
+    <h1 id="title">Bundesräte</h1>
+
+    <div class="card-grid">
+      <div class="left-column">
+        <div class="empty-cell">
+          <!-- Bildercontainer für Drag & Drop -->
+          <div class="drag-images" id="image-container">
+            <!-- Images will be dynamically loaded by JavaScript -->
+          </div>
+        </div>
+        <!-- 3 Infokarten in der linken Spalte -->
+        <div class="infokarte" id="card-1">
+          <div class="bild-container">
+            <div class="placeholder"></div>
+          </div>
+          <div class="info-container">
+            <div class="oben">
+              <p>
+                <span class="name"></span>
+                <span class="partei"></span>
+              </p>
+            </div>
+            <div class="unten">
+              <p>
+                <span class="departement"></span>
+                <span class="departement-info"></span>
+              </p>
+              <div class="icon">
+                <a href="https://www.admin.ch/" target="_blank">
+                  <img src="/assets/images/ui/symbol_info.svg" alt="Info-Icon">
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="infokarte" id="card-2">
+          <div class="bild-container">
+            <div class="placeholder"></div>
+          </div>
+          <div class="info-container">
+            <div class="oben">
+              <p>
+                <span class="name"></span>
+                <span class="partei"></span>
+              </p>
+            </div>
+            <div class="unten">
+              <p>
+                <span class="departement"></span>
+                <span class="departement-info"></span>
+              </p>
+              <div class="icon">
+                <a href="https://www.admin.ch/" target="_blank">
+                  <img src="/assets/images/ui/symbol_info.svg" alt="Info-Icon">
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="infokarte" id="card-3">
+          <div class="bild-container">
+            <div class="placeholder"></div>
+          </div>
+          <div class="info-container">
+            <div class="oben">
+              <p>
+                <span class="name"></span>
+                <span class="partei"></span>
+              </p>
+            </div>
+            <div class="unten">
+              <p>
+                <span class="departement"></span>
+                <span class="departement-info"></span>
+              </p>
+              <div class="icon">
+                <a href="https://www.admin.ch/" target="_blank">
+                  <img src="/assets/images/ui/symbol_info.svg" alt="Info-Icon">
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="right-column">
+        <!-- 4 Infokarten in der rechten Spalte -->
+        <div class="infokarte" id="card-4">
+          <div class="bild-container">
+            <div class="placeholder"></div>
+          </div>
+          <div class="info-container">
+            <div class="oben">
+              <p>
+                <span class="name"></span>
+                <span class="partei"></span>
+              </p>
+            </div>
+            <div class="unten">
+              <p>
+                <span class="departement"></span>
+                <span class="departement-info"></span>
+              </p>
+              <div class="icon">
+                <a href="https://www.admin.ch/" target="_blank">
+                  <img src="/assets/images/ui/symbol_info.svg" alt="Info-Icon">
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="infokarte" id="card-5">
+          <div class="bild-container">
+            <div class="placeholder"></div>
+          </div>
+          <div class="info-container">
+            <div class="oben">
+              <p>
+                <span class="name"></span>
+                <span class="partei"></span>
+              </p>
+            </div>
+            <div class="unten">
+              <p>
+                <span class="departement"></span>
+                <span class="departement-info"></span>
+              </p>
+              <div class="icon">
+                <a href="https://www.admin.ch/" target="_blank">
+                  <img src="/assets/images/ui/symbol_info.svg" alt="Info-Icon">
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="infokarte" id="card-6">
+          <div class="bild-container">
+            <div class="placeholder"></div>
+          </div>
+          <div class="info-container">
+            <div class="oben">
+              <p>
+                <span class="name"></span>
+                <span class="partei"></span>
+              </p>
+            </div>
+            <div class="unten">
+              <p>
+                <span class="departement"></span>
+                <span class="departement-info"></span>
+              </p>
+              <div class="icon">
+                <a href="https://www.admin.ch/" target="_blank">
+                  <img src="/assets/images/ui/symbol_info.svg" alt="Info-Icon">
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="infokarte" id="card-7">
+          <div class="bild-container">
+            <div class="placeholder"></div>
+          </div>
+          <div class="info-container">
+            <div class="oben">
+              <p>
+                <span class="name"></span>
+                <span class="partei"></span>
+              </p>
+            </div>
+            <div class="unten">
+              <p>
+                <span class="departement"></span>
+                <span class="departement-info"></span>
+              </p>
+              <div class="icon">
+                <a href="https://www.admin.ch/" target="_blank">
+                  <img src="/assets/images/ui/symbol_info.svg" alt="Info-Icon">
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button id="finish-button" class="finish-button" disabled>Fertig</button>
+  </div>
+
+  
+ <!-- Overlay Loader -->
+ <script type="module">
+  import { loadAllOverlays } from "/apps/_shared/overlays/overlayLoader.js";
+  loadAllOverlays().then(() => {
+    console.log("Overlays loaded - now loading game script");
+    // After overlays are loaded, import the game-specific module
+    import('./js/bundesratGame.js').then(module => {
+      console.log("Game module loaded");
+    });
+  });
+</script>
+
+<!-- Overlay scripts -->
+<script src="/apps/_shared/overlays/main.js"></script>
+<script src="/apps/_shared/overlays/endgame.js"></script>
+</body>
+</html>

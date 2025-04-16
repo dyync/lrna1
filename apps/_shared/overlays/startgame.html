@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <title>Spiel Starten Overlay</title>
+  <!-- Updated paths but kept the original structure -->
+  <link rel="stylesheet" href="/apps/_shared/overlays/style.css" />
+  <link rel="stylesheet" href="/src/css/variables.css" />
+</head>
+<body>
+  <!-- Overlay: Füllt den gesamten Bildschirm, spezifisch für den Spielstart -->
+  <div class="overlay startgame">
+    <div class="overlay-content">
+      <h1 id="overlay-title">Spiel Einstellungen</h1>
+      
+      <!-- Slider-Einstellung -->
+      <div class="setting slider-setting">
+        <label for="slider" id="slider-label">
+          Zielpunktzahl: <span id="slider-value">50</span>
+        </label>
+        <div class="slider-container">
+          <input type="range" id="slider" min="0" max="100" value="50" />
+          <!-- Dieses Label wird per JS positioniert und aktualisiert -->
+          <div id="slider-thumb-label" class="thumb-label">50</div>
+        </div>
+      </div>
+      
+      <!-- Weitere Einstellungen (Checkboxen, Dropdowns etc.) können hier ergänzt werden -->
+      
+      <button id="start-game-btn">Spiel Starten</button>
+    </div>
+  </div>
+  <!-- Updated path but kept as module -->
+  <script type="module" src="/apps/_shared/overlays/startgame.js"></script>
+</body>
+</html>

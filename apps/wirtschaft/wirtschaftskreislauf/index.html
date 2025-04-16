@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wirtschaftskreislauf</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Overlay styles -->
+  <link rel="stylesheet" href="/src/css/variables.css" />
+  <link rel="stylesheet" href="/apps/_shared/overlays/style.css" />
+  
+  <!-- Required libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/2.1.3/TweenLite.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/2.1.3/plugins/CSSPlugin.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/2.1.3/utils/Draggable.min.js"></script>
+</head>
+<body class="bg-gray-100">
+  <div class="main-container">
+    <h1 id="title" class="text-4xl font-bold text-center mb-8">Wirtschaftskreislauf</h1>
+
+    <!-- Container for draggable tags -->
+    <div id="tag-container" class="flex justify-center gap-4 mb-10">
+      <div class="flow-tag" data-target="payment-zone">Entlohnung</div>
+      <div class="flow-tag" data-target="factors-zone">Arbeit, Boden, Kapital</div>
+      <div class="flow-tag" data-target="spending-zone">Konsumausgaben</div>
+      <div class="flow-tag" data-target="goods-zone">Güter und Dienste</div>
+    </div>
+
+    <!-- Economic cycle diagram -->
+    <div class="cycle-diagram">
+      <!-- Household box -->
+      <div class="entity-box household">
+        <h2>Haushalt</h2>
+      </div>
+      
+      <!-- Business box -->
+      <div class="entity-box business">
+        <h2>Unternehmen</h2>
+      </div>
+      
+      <!-- Arrow from business to household (top red) -->
+      <div class="arrow top-arrow-red">
+        <div class="arrow-line red-arrow"></div>
+        <div class="drop-zone" id="payment-zone"></div>
+      </div>
+      
+      <!-- Arrow from household to business (top blue) -->
+      <div class="arrow top-arrow-blue">
+        <div class="arrow-line blue-arrow"></div>
+        <div class="drop-zone" id="factors-zone"></div>
+      </div>
+      
+      <!-- Arrow from household to business (bottom red) -->
+      <div class="arrow bottom-arrow-red">
+        <div class="arrow-line red-arrow"></div>
+        <div class="drop-zone" id="spending-zone"></div>
+      </div>
+      
+      <!-- Arrow from business to household (bottom blue) -->
+      <div class="arrow bottom-arrow-blue">
+        <div class="arrow-line blue-arrow"></div>
+        <div class="drop-zone" id="goods-zone"></div>
+      </div>
+      
+      <!-- Legend -->
+      <div class="legend">
+        <div class="legend-item">
+          <div class="legend-color blue"></div>
+          <div class="legend-text">Güterkreislauf</div>
+        </div>
+        <div class="legend-item">
+          <div class="legend-color red"></div>
+          <div class="legend-text">Geldkreislauf</div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Timer display -->
+    <div id="timer" class="text-center mt-6 text-xl">00:00</div>
+    
+    <!-- Finish button -->
+    <button id="finish-button" class="finish-button" disabled>Fertig</button>
+  </div>
+  
+  <!-- Manually include necessary overlay scripts -->
+  <script src="/apps/_shared/overlays/main.js"></script>
+  <script src="/apps/_shared/overlays/endgame.js"></script>
+  
+  <!-- Overlay loader and game script -->
+  <script type="module">
+    try {
+      const { loadAllOverlays } = await import("/apps/_shared/overlays/overlayLoader.js");
+      
+      // Wait for overlays to load before loading the main script
+      await loadAllOverlays();
+      console.log("Overlays loaded - now loading main.js");
+      
+      // Once overlays are loaded, load the game code
+      if (!document.querySelector('script[src="main.js"]')) {
+        const script = document.createElement('script');
+        script.src = "main.js";
+        document.body.appendChild(script);
+      }
+    } catch (error) {
+      console.error("Error loading overlays:", error);
+    }
+  </script>
+</body>
+</html>

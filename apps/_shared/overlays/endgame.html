@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Endgame Overlay</title>
+  <!-- Updated path to variables.css -->
+  <link rel="stylesheet" href="/apps/_shared/overlays/style.css">
+  <link rel="stylesheet" href="/src/css/variables.css" />
+</head>
+<body>
+  <!-- Overlay, das den gesamten Bildschirm einnimmt – ACHTUNG: Die Klasse "endgame" hinzufügen! -->
+  <div class="overlay endgame">
+    <div class="overlay-content">
+      <!-- Überschrift: "Geschafft" oder "Verloren" wird dynamisch gesetzt -->
+      <h1 id="result-header">Geschafft</h1>
+      
+      <!-- Ergebnisliste: Dynamisch per JS aufgebaut -->
+      <div id="results-list" class="results-list">
+        <!-- Ergebniszeilen werden hier eingefügt -->
+      </div>
+      
+      <!-- Zwei Buttons: links "Ergebnisse senden", rechts "Nochmal spielen" -->
+      <div class="buttons-container">
+        <button id="send-results-btn">Ergebnisse senden</button>
+        <button id="play-again-btn">Nochmal spielen</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

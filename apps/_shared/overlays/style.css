@@ -1,0 +1,214 @@
+/* overlays/style.css */
+
+/* Basis-Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--default-font);
+}
+
+/* Overlay: feste Position, halbtransparent, zentriert */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  min-width: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+/* Overlay-Inhalt */
+.overlay-content {
+  background: rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 50px;
+  border-radius: 8px;
+  width: 90%;
+  max-width: 400px;
+  min-height: 400px;
+  text-align: center;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+#overlay-title, #result-header {
+  font-family: var(--default-font);
+  font-size: var(--default-font-size-titel);
+  display: inline-block;
+  color: white;
+  border: none;
+  font-weight: normal;
+  background-color: none;
+  background: none;
+  position: relative;
+  left: 0;
+  transform: none;
+}
+
+/* Slider-Einstellung */
+.slider-setting {
+  margin-bottom: 30px;
+}
+
+.slider-setting label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+
+/* Container für den Slider, um das Label relativ positionieren zu können */
+.slider-container {
+  position: relative;
+  width: 100%;
+  padding: 40px 0 20px;
+  margin: 0 auto;
+}
+
+/* Slider styling */
+input[type="range"] {
+  position: relative;
+  width: 100%;
+  -webkit-appearance: none;
+  background: transparent;
+  margin: 10px 0;
+}
+
+/* Track styling */
+input[type="range"]::-webkit-slider-runnable-track {
+  width: 100%;
+  height: var(--slider-stroke-width);
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 3px;
+  border: none;
+}
+
+input[type="range"]::-moz-range-track {
+  width: 100%;
+  height: var(--slider-stroke-width);
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 3px;
+  border: none;
+}
+
+/* Thumb styling */
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: var(--slider-thumb-size);
+  width: var(--slider-thumb-size);
+  border-radius: 50%;
+  background: white;
+  margin-top: calc((var(--slider-thumb-size) - var(--slider-stroke-width)) / -2);
+  cursor: pointer;
+}
+
+input[type="range"]::-moz-range-thumb {
+  height: var(--slider-thumb-size);
+  width: var(--slider-thumb-size);
+  border-radius: 50%;
+  background: white;
+  border: none;
+  cursor: pointer;
+}
+
+/* Remove focus outline */
+input[type="range"]:focus {
+  outline: none;
+}
+
+/* Thumb-Label styling */
+.thumb-label {
+  position: absolute;
+  top: 0;
+  left: 0; /* Initial position */
+  transform: translateX(-50%);
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: 50%;
+  font-size: 14px;
+  pointer-events: none;
+  transition: left 0.1s ease-out;
+  min-width: 30px;
+  text-align: center;
+  z-index: 1;
+}
+
+/* Update text colors for better visibility on dark background */
+.overlay-content label,
+#slider-value {
+  color: white;
+}
+
+/* Buttons container for endgame overlay */
+.buttons-container {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  width: 100%;
+}
+
+/* Common button styles */
+#start-game-btn,
+#send-results-btn, 
+#play-again-btn {
+  padding: 10px 20px;
+  font-size: 16px;
+  background-color: white;
+  color: black;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* Specific width for endgame buttons */
+#send-results-btn, 
+#play-again-btn {
+  width: 50%;
+}
+
+/* Full width for start game button */
+#start-game-btn {
+  width: 100%;
+}
+
+#start-game-btn:hover, 
+#send-results-btn:hover, 
+#play-again-btn:hover {
+  background-color: var(--color-light-grey);
+}
+
+/* Standardmäßig soll das Endgame-Overlay ausgeblendet sein */
+.overlay.endgame {
+  display: none;
+}
+
+/* --- Neue Styles für die Ergebnisliste --- */
+.results-list {
+  width: 100%;
+  margin: 20px 0;
+}
+
+.result-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid white;
+}
+
+
+.result-label,
+.result-value {
+  color: white;
+  font-size: 16px;
+}

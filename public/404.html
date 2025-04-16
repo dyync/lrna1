@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Seite nicht gefunden | LernApps</title>
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background-color: #f7f9fc;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+        }
+        .container {
+            max-width: 800px;
+            padding: 40px 20px;
+        }
+        h1 {
+            font-size: 42px;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        .error-code {
+            font-size: 100px;
+            font-weight: bold;
+            color: #3498db;
+            margin: 0;
+            line-height: 1;
+        }
+        p {
+            font-size: 18px;
+            margin: 20px 0;
+        }
+        .btn {
+            display: inline-block;
+            background-color: #3498db;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: background-color 0.3s;
+        }
+        .btn:hover {
+            background-color: #2980b9;
+        }
+        .illustration {
+            max-width: 300px;
+            margin: 20px auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <p class="error-code">404</p>
+        <h1>Oops! Diese Seite wurde nicht gefunden</h1>
+        
+        <div class="illustration">
+            <!-- Simple SVG illustration -->
+            <svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="100" cy="100" r="50" fill="#f1c40f" />
+                <circle cx="80" cy="85" r="8" fill="#2c3e50" />
+                <circle cx="120" cy="85" r="8" fill="#2c3e50" />
+                <path d="M70 120 Q100 100 130 120" stroke="#2c3e50" stroke-width="5" fill="none" />
+            </svg>
+        </div>
+        
+        <p>Die Seite, die du suchst, scheint nicht zu existieren. Vielleicht hast du dich vertippt oder die Seite wurde verschoben.</p>
+        
+        <p>Lass uns gemeinsam zurück auf den richtigen Lernpfad finden!</p>
+        
+        <a href="/" class="btn">Zurück zur Startseite</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,224 @@
+/* Allgemeine Reset-Regeln */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  
+  body {
+    font-family: sans-serif;
+    background: #fff;
+    overflow-x: hidden;
+  }
+  
+  /* Container – making it flexible to content */
+  .container {
+    width: 90%;
+    /* remove fixed height */
+    min-height: 500px;
+    max-width: 800px;
+    margin: 3rem auto;
+    padding: 2rem;
+    background: var(--color-light-grey);
+    border-radius: 8px;
+    position: relative;
+    overflow: visible;
+    z-index: 1;
+    transition: background 2s ease-in-out;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  /* Titel (h1) – identisch zu Referenz: kleiner, dunkel hinterlegt, absolut zentriert */
+  .title {
+    display: inline-block;
+    background: rgb(41, 39, 39);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 0.5rem 1rem;
+    font-size: 11px;
+    font-weight: normal;
+    position: absolute;
+    top: -0.9rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+  }
+  
+  /* End‑Game-Button – hier orientieren wir uns an der .tag-button-Definition aus dem Referenzspiel */
+  .end-game-btn {
+    position: absolute;
+    right: 10px;
+    display: inline-block;
+    background: rgba(198, 198, 198, 0.10);
+    backdrop-filter: blur(5px);
+    border: none;
+    border-radius: 6px;
+    padding: 0.4rem 0.8rem;
+    cursor: pointer;
+    transition: background 0.1s ease;
+    font-size: var(--default-font-size-small);
+    color: var(--color-dark-grey);
+    z-index: 2;
+  }
+  
+  .end-game-btn:hover {
+    background: rgba(198, 198, 198, 0.20);
+    color: var(--color-dark-grey-hover);
+  }
+  
+  /* Timer – nun weiß mit reduzierter Opazität */
+  #timer {
+    position: absolute;
+    left: 20px;
+    font-size: var(--default-font-size);
+    color: var(--color-mid-grey);
+    z-index: 2;
+  }
+  
+  /* Instruktionstext – wir passen hier die Farbe an, damit er zur Gesamtästhetik (heller Text) passt */
+  .instruction {
+    font-family: var(--default-font);
+    font-size: var(--default-font-size-small);
+    color: var(--color-black);
+    margin-bottom: 0.5rem;
+  }
+  
+  /* Aktueller gesuchter Kanton – beibehalten, da hier die kantonspezifische Farbe (7243FF) gewünscht ist */
+  .target-canton {
+    font-size: var(--default-font-size-titel);
+    font-family: var(--default-font);
+    color: var(--color-violet);
+    margin-bottom: 1rem;
+  }
+  
+  /* Map-Container - adjust to ensure proper sizing */
+  .map-container {
+    max-width: 100%;
+    width: 100%;
+    margin: 1rem auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  /* Make sure SVG is responsive */
+  .map-container svg {
+    width: 100%;
+    height: auto;
+    max-height: 100%;
+  }
+  
+  /* SVG-Kantone – Hover-Effekt wie im Referenzspiel */
+  #DieKantone #Kantone path:not(.answered):hover {
+    fill: #865EFF !important;
+    cursor: pointer;
+  }
+  
+  /* Bereits beantwortete Kantone (keine Hover-Effekte) */
+  #DieKantone #Kantone path.answered {
+    pointer-events: none;
+  }
+  
+  /* Die Tags (kleine Label-Gruppen) – standardmäßig verborgen */
+  #Tags g {
+    visibility: hidden;
+  }
+  
+  /* Keyframes und Animationen (wie im Referenzspiel) */
+  @keyframes zoomIn {
+    0% {
+      transform: scale(0.1);
+      opacity: 0;
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+  
+  .zoom {
+    animation: zoomIn 0.3s ease-out forwards;
+  }
+  
+  @keyframes pulse {
+    0% {
+      transform: scale(0.9);
+    }
+    50% {
+      transform: scale(1);
+    }
+    100% {
+      transform: scale(0.9);
+    }
+  }
+  
+  @keyframes pulse2 {
+    0% {
+      transform: scale(1.4);
+    }
+    50% {
+      transform: scale(1.35);
+    }
+    100% {
+      transform: scale(1.4);
+    }
+  }
+
+  
+  
+ /* Mobile Responsive Design */
+@media screen and (max-width: 600px) {
+  /* Container: Etwas breiter und weniger Padding/Margin */
+  .container {
+    width: 95%;
+    padding: 4rem;
+    margin: 1rem auto;
+  }
+
+  /* Titel: Etwas kleinere Schrift und Position anpassen */
+  .title {
+    font-size: 16px;
+    top: -1.2rem;
+  }
+
+  /* End-Game-Button: Kleinere Abstände und Schrift */
+  .end-game-btn {
+    right: 20px;
+    padding: 0.3rem 0.6rem;
+    font-size: 16px;
+  }
+
+  /* Timer: Etwas näher am linken Rand und kleiner */
+  #timer {
+    left: 40px;
+    font-size: 16px;
+  }
+
+  /* Instruktionstext: Reduzierte Schriftgröße */
+  .instruction {
+    font-size: 16px;
+    margin-bottom: 0.3rem;
+  }
+
+  /* Gesuchter Kanton: Schriftgröße etwas anpassen */
+  .target-canton {
+    font-size: 80px;
+    margin-bottom: 0.5rem;
+  }
+
+  /* Map-Container: Weniger Margin */
+  .map-container {
+    margin: 0.5rem auto;
+  }
+
+  /* Sicherstellen, dass die SVG-Karte sich anpasst */
+  .map-container svg {
+    width: 100%;
+    height: auto;
+    max-height: none;
+  }
+}

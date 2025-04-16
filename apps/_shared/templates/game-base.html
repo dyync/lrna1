@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{GAME_TITLE}}</title>
+  
+  <!-- Common CSS -->
+  <link rel="stylesheet" href="../../_shared/overlays/overlay.css">
+  
+  <!-- Game-specific CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  
+  <!-- Common libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/2.1.3/TweenLite.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/2.1.3/plugins/CSSPlugin.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/2.1.3/utils/Draggable.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1 id="title">{{GAME_TITLE}}</h1>
+    
+    <!-- Game-specific content -->
+    <div id="game-content">
+      {{GAME_CONTENT}}
+    </div>
+    
+    <!-- Common UI elements -->
+    <div id="timer">00:00</div>
+    <button id="finish-button">Fertig</button>
+  </div>
+  
+  <!-- Overlay System Integration -->
+  <script type="module">
+    import { loadAllOverlays } from "../../_shared/overlays/overlayLoader.js";
+    loadAllOverlays().then(() => {
+      console.log("Overlays loaded - now loading main game script");
+      // After overlays are loaded, import the game-specific module
+      import('./js/{{GAME_SCRIPT}}.js').then(module => {
+        console.log("Game module loaded");
+      });
+    });
+  </script>
+  
+  <!-- Overlay scripts -->
+  <script src="../../_shared/overlays/main.js"></script>
+  <script src="../../_shared/overlays/endgame.js"></script>
+</body>
+</html>

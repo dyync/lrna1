@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Kantone</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- Updated path to point to the correct location -->
+    <link rel="stylesheet" href="/src/css/variables.css" />
+    <link rel="stylesheet" href="/apps/_shared/overlays/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <!-- Titel -->
+      <h1 class="title">Kantone</h1>
+      <!-- Spiel beenden (oben rechts) -->
+      <button id="end-game-btn" class="end-game-btn">Spiel beenden</button>
+      <!-- Timer (oben links) -->
+      <div id="timer" class="timer">00:00</div>
+      <!-- Instruktion -->
+      <p class="instruction">Wo liegt der Kanton…</p>
+      <!-- Aktueller gesuchter Kanton (groß, in Farbe #7243FF) -->
+      <p id="target-canton" class="target-canton">Zürich</p>
+      <!-- SVG-Karte -->
+      <div class="map-container">
+        <!-- Die SVG wird dynamisch per JavaScript geladen -->
+      </div>
+    </div>
+
+    <!-- Manually include the necessary overlay scripts with correct paths -->
+    <script src="/apps/_shared/overlays/main.js"></script>
+    <script src="/apps/_shared/overlays/endgame.js"></script>
+
+    <!-- Overlay-Loader: Lädt die Overlays in den DOM -->
+    <script type="module">
+      try {
+        const { loadAllOverlays } = await import("/apps/_shared/overlays/overlayLoader.js");
+        
+        // Warte bis die Overlays geladen sind, bevor das Hauptskript geladen wird
+        await loadAllOverlays();
+        console.log("Overlays geladen – jetzt wird main.js eingebunden.");
+        
+        // Sobald die Overlays geladen sind, laden wir den Spielcode
+        if (!document.querySelector('script[src="main.js"]')) {
+          const script = document.createElement('script');
+          script.src = "main.js";
+          document.body.appendChild(script);
+        }
+      } catch (error) {
+        console.error("Fehler beim Laden der Overlays:", error);
+      }
+    </script>
+  </body>
+</html>

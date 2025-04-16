@@ -1,0 +1,222 @@
+@import "tailwindcss";
+
+/* Define where to scan for class usage */
+@source "./test/**/*.html";
+@source "./src/**/*.{js,html}";
+
+/* Theme configuration - replaces tailwind.config.js */
+@theme {
+  /* Colors */
+  --color-brand-orange: #FFA227;
+  --color-brand-green: #29FFA2;
+  --color-brand-purple: #7243FF;
+  --color-brand-black: #000000;
+  --color-brand-orange-light: #FFAA3B;
+  --color-brand-green-light: #58FFB7;
+  --color-brand-purple-light: #794CFF;
+  --color-brand-black-light: #202020;
+  --color-brand-white: #FFFFFF;
+  --color-brand-grey1: #FAFAFA;
+  --color-brand-grey2: #EEEEEE;
+  --color-brand-grey3: #A8A8A8;
+  --color-brand-grey4: #2C2C2C;
+  --color-brand-grey1-hover: #F7F7F7;
+  --color-brand-grey2-hover: #E8E8E8;
+  --color-brand-grey3-hover: #4A4A4A;
+  --color-brand-grey4-hover: #3C3C3C;
+  
+  /* Political party colors */
+  --color-parties-svp: #739A7A;
+  --color-parties-fdp: #5898FF;
+  --color-parties-mitte: #FAB028;
+  --color-parties-glp: #AAEE2B;
+  --color-parties-grüne: #52C301;
+  --color-parties-sp: #DE1D1D;
+  
+  /* Font family */
+  --font-base: "NN Swinton Regular", sans-serif;
+  
+  /* Font sizes */
+  --text-jumbo: 80px/95px;
+  --text-heading: 50px/55px;
+  --text-subheading: 25px/32px;
+  --text-body: 15px/20px;
+  --text-caption: 12px/16px;
+  
+  /* Spacing scale */
+  --spacing-5: 5px;
+  --spacing-10: 10px;
+  --spacing-15: 15px;
+  --spacing-20: 20px;
+  --spacing-25: 25px;
+  --spacing-30: 30px;
+  --spacing-35: 35px;
+  --spacing-40: 40px;
+  --spacing-45: 45px;
+  --spacing-50: 50px;
+  --spacing-55: 55px;
+  --spacing-60: 60px;
+  --spacing-65: 65px;
+  --spacing-70: 70px;
+  --spacing-75: 75px;
+  --spacing-80: 80px;
+  --spacing-85: 85px;
+  --spacing-90: 90px;
+  --spacing-95: 95px;
+  --spacing-100: 100px;
+}
+
+/* Font face declarations */
+@font-face {
+  font-family: 'NN Swinton Regular';
+  src: url('/assets/fonts/NNSwinton-Regular.woff2') format('woff2'),
+       url('/assets/fonts/NNSwinton-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* Create custom button utilities that match your original classes */
+/* Note: We're making these utilities so your class names stay the same */
+
+@utility header-background {
+    background: rgba(255, 255, 255, 0.50);
+    backdrop-filter: blur(150px);
+}
+
+
+
+@utility default-site-settings {
+    padding-left: 50px;
+    padding-right: 50px;
+    padding-top: 150px;
+}
+
+
+@utility w-screen {
+    width: 100vw;
+}
+
+@utility btn-base {
+  font-family: var(--font-base);
+  font-weight: normal;
+  font-size: var(--text-body);
+  line-height: var(--text-body);
+  padding-top: var(--spacing-10);
+  padding-bottom: var(--spacing-10);
+  padding-left: var(--spacing-10);
+  padding-right: var(--spacing-10);
+
+  @variant hover {
+    cursor: pointer;
+  }
+
+}
+
+@utility btn-black {
+  background-color: var(--color-brand-black);
+  color: var(--color-brand-white);
+  
+  @variant hover {
+    background-color: var(--color-brand-black-light);
+  }
+}
+
+@utility btn-green {
+  background-color: var(--color-brand-green);
+  color: var(--color-brand-white);
+  
+  @variant hover {
+    background-color: var(--color-brand-green-light);
+  }
+}
+
+@utility btn-orange {
+  background-color: var(--color-brand-orange);
+  color: var(--color-brand-white);
+  
+  @variant hover {
+    background-color: var(--color-brand-orange-light);
+  }
+}
+
+@utility btn-purple {
+  background-color: var(--color-brand-purple);
+  color: var(--color-brand-white);
+  
+  @variant hover {
+    background-color: var(--color-brand-purple-light);
+  }
+}
+
+/* Create utility classes for accessing colors */
+@utility text-white {
+  color: var(--color-brand-white);
+}
+
+@utility bg-brand-black {
+  background-color: var(--color-brand-black);
+}
+
+@utility bg-brand-green {
+  background-color: var(--color-brand-green);
+}
+
+@utility bg-brand-orange {
+  background-color: var(--color-brand-orange);
+}
+
+@utility bg-brand-purple {
+  background-color: var(--color-brand-purple);
+}
+
+@utility bg-brand-black_light {
+  background-color: var(--color-brand-black-light);
+}
+
+@utility bg-brand-green_light {
+  background-color: var(--color-brand-green-light);
+}
+
+@utility bg-brand-orange_light {
+  background-color: var(--color-brand-orange-light);
+}
+
+@utility bg-brand-purple_light {
+  background-color: var(--color-brand-purple-light);
+}
+
+/* Create utility classes for font */
+@utility font-base {
+  font-family: var(--font-base);
+}
+
+@utility text-body {
+  font-size: var(--text-body);
+}
+
+@utility text-jumbo {
+  font-size: var(--text-jumbo);
+}
+
+@utility text-heading {
+  font-size: var(--text-heading);
+}
+
+@utility text-subheading {
+  font-size: var(--text-subheading);
+}
+
+@utility text-caption {
+  font-size: var(--text-caption);
+}
+
+/* Padding utilities */
+@utility py-10 {
+  padding-top: var(--spacing-10);
+  padding-bottom: var(--spacing-10);
+}
+
+@utility px-10 {
+  padding-left: var(--spacing-10);
+  padding-right: var(--spacing-10);
+}

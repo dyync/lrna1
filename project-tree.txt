@@ -1,0 +1,193 @@
+.
+├── Dockerfile
+├── apache-config
+│   └── 000-default.conf
+├── apps
+│   ├── EU
+│   │   ├── Flaggen
+│   │   │   ├── img
+│   │   │   │   ├── AD.svg
+│   │   │   │   ├── AL.svg
+│   │   │   │   ├── AM.svg
+│   │   │   │   ├── AT.svg
+│   │   │   │   ├── AZ.svg
+│   │   │   │   ├── BA.svg
+│   │   │   │   ├── BE.svg
+│   │   │   │   ├── BG.svg
+│   │   │   │   ├── BY.svg
+│   │   │   │   ├── CH.svg
+│   │   │   │   ├── CY.svg
+│   │   │   │   ├── CZ.svg
+│   │   │   │   ├── DE.svg
+│   │   │   │   ├── DK.svg
+│   │   │   │   ├── EE.svg
+│   │   │   │   ├── ES.svg
+│   │   │   │   ├── FI.svg
+│   │   │   │   ├── FR.svg
+│   │   │   │   ├── GB.svg
+│   │   │   │   ├── GE.svg
+│   │   │   │   ├── GR.svg
+│   │   │   │   ├── HR.svg
+│   │   │   │   ├── HU.svg
+│   │   │   │   ├── IE.svg
+│   │   │   │   ├── IS.svg
+│   │   │   │   ├── IT.svg
+│   │   │   │   ├── KZ.svg
+│   │   │   │   ├── LI.svg
+│   │   │   │   ├── LT.svg
+│   │   │   │   ├── LU.svg
+│   │   │   │   ├── LV.svg
+│   │   │   │   ├── MC.svg
+│   │   │   │   ├── MD.svg
+│   │   │   │   ├── ME.svg
+│   │   │   │   ├── MK.svg
+│   │   │   │   ├── MT.svg
+│   │   │   │   ├── NL.svg
+│   │   │   │   ├── NO.svg
+│   │   │   │   ├── PL.svg
+│   │   │   │   ├── PT.svg
+│   │   │   │   ├── RO.svg
+│   │   │   │   ├── RS.svg
+│   │   │   │   ├── RU.svg
+│   │   │   │   ├── SE.svg
+│   │   │   │   ├── SI.svg
+│   │   │   │   ├── SK.svg
+│   │   │   │   ├── SM.svg
+│   │   │   │   ├── TR.svg
+│   │   │   │   ├── UA.svg
+│   │   │   │   └── VA.svg
+│   │   │   ├── index.html
+│   │   │   ├── main.js
+│   │   │   └── style.css
+│   │   └── Laender
+│   │       ├── img
+│   │       │   ├── EuropaKarte.svg
+│   │       │   └── SchweizKarte.svg
+│   │       ├── index.html
+│   │       ├── main.js
+│   │       └── style.css
+│   ├── Schweiz
+│   │   ├── Bundesrat
+│   │   │   ├── css
+│   │   │   │   └── style.css
+│   │   │   ├── img
+│   │   │   │   ├── 240x240_albertroesti.jpg
+│   │   │   │   ├── 240x240_beatjans.jpg
+│   │   │   │   ├── 240x240_elisabethbaumeschneider.jpg
+│   │   │   │   ├── 240x240_guyparmelin.jpg
+│   │   │   │   ├── 240x240_ignaziocassis.jpg
+│   │   │   │   ├── 240x240_karinkellersutter.jpg
+│   │   │   │   └── 240x240_violaamherd.jpg
+│   │   │   ├── index.html
+│   │   │   └── js
+│   │   │       ├── bundesratGame.js
+│   │   │       ├── data.js
+│   │   │       └── phases
+│   │   │           ├── phase1.js
+│   │   │           ├── phase2.js
+│   │   │           └── phase3.js
+│   │   ├── Kantone
+│   │   │   ├── img
+│   │   │   │   └── SchweizKarte.svg
+│   │   │   ├── index.html
+│   │   │   ├── main.js
+│   │   │   └── style.css
+│   │   └── Wappen
+│   │       ├── img
+│   │       │   ├── AG.svg
+│   │       │   ├── AI.svg
+│   │       │   ├── AR.svg
+│   │       │   ├── BE.svg
+│   │       │   ├── BL.svg
+│   │       │   ├── BS.svg
+│   │       │   ├── FR.svg
+│   │       │   ├── GE.svg
+│   │       │   ├── GL.svg
+│   │       │   ├── GR.svg
+│   │       │   ├── JU.svg
+│   │       │   ├── LU.svg
+│   │       │   ├── NE.svg
+│   │       │   ├── NW.svg
+│   │       │   ├── OW.svg
+│   │       │   ├── SG.svg
+│   │       │   ├── SH.svg
+│   │       │   ├── SO.svg
+│   │       │   ├── SZ.svg
+│   │       │   ├── TG.svg
+│   │       │   ├── TI.svg
+│   │       │   ├── UR.svg
+│   │       │   ├── VD.svg
+│   │       │   ├── VS.svg
+│   │       │   ├── ZG.svg
+│   │       │   └── ZH.svg
+│   │       ├── index.html
+│   │       ├── main.js
+│   │       └── style.css
+│   ├── _debugging
+│   │   └── index.html
+│   ├── _shared
+│   │   ├── components
+│   │   ├── core
+│   │   │   ├── gamecore.js
+│   │   │   └── phasedGameCore.js
+│   │   ├── managers
+│   │   │   ├── audioManager.js
+│   │   │   └── dragDropManager.js
+│   │   ├── overlays
+│   │   │   ├── endgame.html
+│   │   │   ├── endgame.js
+│   │   │   ├── main.js
+│   │   │   ├── overlayLoader.js
+│   │   │   ├── startgame.html
+│   │   │   ├── startgame.js
+│   │   │   └── style.css
+│   │   ├── templates
+│   │   │   └── game-base.html
+│   │   └── utils
+│   │       ├── animations.js
+│   │       └── templateLoader.js
+│   └── _testing
+│       ├── dist
+│       │   └── graphtest.html
+│       └── graphtest.html
+├── assets
+│   ├── fonts
+│   │   ├── NNSwinton-Regular.otf
+│   │   └── NNSwinton-Regular.woff2
+│   └── images
+│       ├── brand
+│       │   └── lernapps_logo.svg
+│       ├── games
+│       │   ├── eu
+│       │   └── schweiz
+│       └── ui
+│           └── symbol_info.svg
+├── config
+│   ├── appsConfig.js
+│   ├── config.php
+│   └── database.php
+├── docker-compose.yml
+├── package-lock.json
+├── package.json
+├── project-tree.txt
+├── public
+│   ├── 404.html
+│   ├── index.php
+│   └── main.js
+└── src
+    ├── css
+    │   ├── input.css
+    │   ├── output.css
+    │   └── variables.css
+    ├── database
+    │   └── Connection.php
+    ├── js
+    └── views
+        ├── pages
+        │   ├── login.php
+        │   └── register.php
+        └── partials
+            ├── footer.php
+            └── header.php
+
+45 directories, 146 files

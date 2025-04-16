@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Länder</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="/src/css/variables.css" />
+    <link rel="stylesheet" href="/apps/_shared/overlays/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <!-- Titel -->
+      <h1 class="title">Länder</h1>
+      <!-- Spiel beenden (oben rechts) -->
+      <button id="end-game-btn" class="end-game-btn">Spiel beenden</button>
+      <!-- Timer (oben links) -->
+      <div id="timer" class="timer">00:00</div>
+      <!-- Instruktion -->
+      <p class="instruction">Wo liegt...</p>
+      <!-- Aktueller gesuchter Kanton (groß, in Farbe #7243FF) -->
+      <p id="target-country" class="target-country">Zürich</p>
+      <!-- SVG-Karte -->
+      <div class="map-container">
+        <!-- Der folgende SVG-Code wurde von Dir bereitgestellt -->
+        <div class="map-container">
+          <object id="svg-map" data="img/EuropaKarte.svg" type="image/svg+xml"></object>
+        </div>
+        
+      </div>
+    </div>
+
+        <!-- Overlay-Loader: Lädt die Overlays in den DOM -->
+        <script type="module">
+          import { loadAllOverlays } from "/apps/_shared/overlays/overlayLoader.js";
+          loadAllOverlays().then(() => {
+            console.log("Overlays geladen – jetzt wird main.js eingebunden.");
+            // Sobald die Overlays geladen sind, laden wir den Spielcode
+            const script = document.createElement('script');
+            script.src = "main.js";
+            document.body.appendChild(script);
+          });
+        </script>
+
+        <script src="/apps/_shared/overlays/main.js"></script>
+        <script src="/apps/_shared/overlays/endgame.js"></script>
+
+  
+  </body>
+</html>
